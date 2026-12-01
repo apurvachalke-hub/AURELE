@@ -31,7 +31,7 @@ npm run preview
 - **3D Models**: Each product model lives in `src/components/three/ProductModels.jsx`; size, resting angle, shadow height and hotspot camera angles are set in `src/components/three/modelRegistry.js`. Add `accent: "#hex"` to a finish to change its metal trim color.
 
 ## Documentation
-Full buyer documentation is in `documentation/index.html` (open it in a browser).
+Full buyer documentation is included in the download package, in the separate `Documentation` folder (open `index.html` in a browser).
 
 ## Linting
 ```bash
@@ -47,7 +47,7 @@ Node.js 20.19+ or 22.12+ (see `.nvmrc`).
 npm run build                    # site at the domain root
 npm run build -- --base=/shop/   # site in a sub-folder
 ```
-Upload the contents of `dist/`. Rewrite rules for client-side routing are included for Netlify / Cloudflare Pages (`public/_redirects`), Vercel (`vercel.json`) and Apache (`public/.htaccess`). Full instructions are in `documentation/index.html`.
+Upload the contents of `dist/`. Rewrite rules for client-side routing are included for Netlify / Cloudflare Pages (`public/_redirects`), Vercel (`vercel.json`) and Apache (`public/.htaccess`). Full instructions are in the documentation that ships with the download package.
 
 ## Licence
 See `LICENSE.md`.
