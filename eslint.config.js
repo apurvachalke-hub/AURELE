@@ -22,12 +22,7 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      // Core ESLint 9 does not track JSX member usage (e.g. <motion.div>),
-      // so `motion` and PascalCase component imports are ignored here.
-      'no-unused-vars': [
-        'error',
-        { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z_]' },
-      ],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^_', argsIgnorePattern: '^_' }],
       'react-refresh/only-export-components': [
         'warn',
         {
@@ -37,6 +32,13 @@ export default [
         },
       ],
     },
+  },
+  {
+    // React Three Fiber animates three.js objects by mutating them inside
+    // useFrame (60fps, outside React's render cycle). This is R3F's documented
+    // pattern, so the React Compiler immutability rule does not apply here.
+    files: ['src/components/three/**/*.{js,jsx}'],
+    rules: { 'react-hooks/immutability': 'off' },
   },
   {
     files: ['vite.config.js', 'eslint.config.js'],

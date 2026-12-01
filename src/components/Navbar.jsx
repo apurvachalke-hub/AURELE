@@ -5,7 +5,11 @@ import { useTheme } from '../context/ThemeContext';
 import { useCart } from '../context/CartContext';
 import { DEMO_LIST, getDemoFromPath, getDemoPath } from '../data/demosData';
 
-const getExtraLinks = (demo) => [  { label: 'Specs', to: getDemoPath(demo, 'specs') },  { label: 'Journal', to: getDemoPath(demo, 'journal') },  { label: 'Contact', to: '/contact' },];
+const getExtraLinks = (demo) => [
+  { label: 'Specs', to: getDemoPath(demo, 'specs') },
+  { label: 'Journal', to: getDemoPath(demo, 'journal') },
+  { label: 'Contact', to: '/contact' },
+];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -22,10 +26,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close menus when the route changes (React's "reset state on prop change" pattern:
+  // adjusting state during render avoids an extra render pass from an effect).
+  const [prevLocationKey, setPrevLocationKey] = useState(location.key);
+  if (location.key !== prevLocationKey) {
+    setPrevLocationKey(location.key);
     setMobileOpen(false);
     setDemosOpen(false);
-  }, [location]);
+  }
 
   useEffect(() => {
     const onClickOutside = (e) => {
