@@ -1,0 +1,11 @@
+# Apache: serve index.html for every route (client-side routing).
+# Installed in a sub-folder? Change RewriteBase and the last line to that
+# folder, e.g. RewriteBase /shop/  and  RewriteRule . /shop/index.html [L]
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

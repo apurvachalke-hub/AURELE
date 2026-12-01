@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-primary: #f6f5f1;
+    --bg-secondary: #eceae3;
+    --bg-card: #ffffff;
+    --text-primary: #141416;
+    --text-secondary: #52525b;
+    --border-subtle: rgba(20, 20, 22, 0.1);
+    --accent-gold: #86621a;
+    --accent-gold-soft: rgba(180, 136, 43, 0.12);
+    --border-strong: rgba(20, 20, 22, 0.18);
+    --glass: rgba(255, 255, 255, 0.62);
+    --glow: rgba(180, 136, 43, 0.22);
+    --accent-gold-hi: #6b4d12;
+    --accent-on-dark: #e2b857;
+    --accent-ink: #ffffff;
+    --showcase-from: #f3e6c8;
+    --showcase-to: #e2cfa4;
+    --showcase-glow: rgba(255, 255, 255, 0.75);
+    --stage-floor: radial-gradient(closest-side, rgba(180, 136, 43, 0.16), transparent);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-primary: #09090b;
+    --bg-secondary: #111114;
+    --bg-card: #16161a;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --accent-gold: #e2b857;
+    --accent-gold-soft: rgba(226, 184, 87, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --glass: rgba(22, 22, 26, 0.55);
+    --glow: rgba(226, 184, 87, 0.2);
+    --accent-gold-hi: #f3d99b;
+    --accent-ink: #09090b;
+    --showcase-from: #2b2116;
+    --showcase-to: #0d0c0b;
+    --showcase-glow: rgba(226, 184, 87, 0.28);
+    --stage-floor: radial-gradient(closest-side, rgba(226, 184, 87, 0.14), transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-serif-accent {
+    font-family: 'Instrument Serif', serif;
+  }
+}
+
+/* Custom subtle grid & glow utilities */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign utilities                                                  */
+/* ------------------------------------------------------------------ */
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border-subtle);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, var(--accent-gold) 0%, var(--accent-gold-hi) 45%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.stage-floor {
+  background: var(--stage-floor);
+}
+
+/* Mouse-follow spotlight (set --mx / --my from JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Animated conic gradient border */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    conic-gradient(from var(--border-angle), transparent 20%, var(--accent-gold) 40%, var(--accent-gold-hi) 50%, var(--accent-gold) 60%, transparent 80%) border-box;
+  animation: border-spin 6s linear infinite;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .gradient-border,
+  .animate-ping {
+    animation: none;
+  }
+}
+
+/* Expanding sound-wave rings (headphones hero) */
+@keyframes sound-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.sound-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px solid var(--accent-gold);
+  animation: sound-wave 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-wave {
+    animation: none;
+    opacity: 0.12;
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+
+/* Soft studio backdrop behind transparent product renders */
+.studio-backdrop {
+  background:
+    radial-gradient(circle at 50% 40%, var(--showcase-glow), transparent 60%),
+    linear-gradient(160deg, var(--showcase-from), var(--showcase-to));
+}
+
+/* Speaker hero: equalizer bars + now-playing progress */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.18);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: center;
+  animation: eq-bounce 1s ease-in-out infinite;
+}
+
+@keyframes track-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.track-progress {
+  transform-origin: left;
+  animation: track-progress 48s linear infinite;
+}
+
+.is-paused .eq-bar,
+.is-paused .track-progress,
+.is-paused .sound-wave {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar,
+  .track-progress {
+    animation: none;
+    transform: scaleY(0.55);
+  }
+  .track-progress {
+    transform: scaleX(0.35);
+  }
+}
+
+/* E-bike hero: moving road + speed streaks */
+@keyframes road-move {
+  to {
+    background-position: 50% 120px, 12% 0, 88% 0;
+  }
+}
+
+.road-surface {
+  background-image:
+    repeating-linear-gradient(to bottom, var(--accent-gold) 0 60px, transparent 60px 120px),
+    linear-gradient(var(--border-strong), var(--border-strong)),
+    linear-gradient(var(--border-strong), var(--border-strong));
+  background-size: 6px 100%, 2px 100%, 2px 100%;
+  background-position: 50% 0, 12% 0, 88% 0;
+  background-repeat: repeat-y, no-repeat, no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 25%, transparent 100%);
+  animation: road-move 0.9s linear infinite;
+}
+
+@keyframes speed-streak {
+  from {
+    transform: translateX(60vw);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-60vw);
+    opacity: 0;
+  }
+}
+
+.speed-streak {
+  animation: speed-streak 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-surface,
+  .speed-streak {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Per-product accent themes (class set on <html> by <AccentTheme />)  */
+/* Headphones + smartwatch use the default gold above.                 */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html.theme-smart-ring {
+    --accent-gold: #9a5045;
+    --accent-gold-hi: #6e352c;
+    --accent-gold-soft: rgba(176, 102, 90, 0.12);
+    --accent-on-dark: #e8a898;
+    --glow: rgba(176, 102, 90, 0.2);
+    --showcase-from: #f4e2dc;
+    --showcase-to: #e5c9c0;
+    --stage-floor: radial-gradient(closest-side, rgba(176, 102, 90, 0.16), transparent);
+  }
+  html.dark.theme-smart-ring {
+    --accent-gold: #e8a898;
+    --accent-gold-hi: #f8d3c9;
+    --accent-gold-soft: rgba(232, 168, 152, 0.14);
+    --glow: rgba(232, 168, 152, 0.2);
+    --showcase-from: #2a1c19;
+    --showcase-to: #0d0b0b;
+    --showcase-glow: rgba(232, 168, 152, 0.26);
+    --stage-floor: radial-gradient(closest-side, rgba(232, 168, 152, 0.14), transparent);
+  }
+
+  html.theme-speaker {
+    --accent-gold: #94501f;
+    --accent-gold-hi: #6a3510;
+    --accent-gold-soft: rgba(166, 90, 38, 0.12);
+    --accent-on-dark: #e39a62;
+    --glow: rgba(166, 90, 38, 0.2);
+    --showcase-from: #f3e1d3;
+    --showcase-to: #e3c6ae;
+    --stage-floor: radial-gradient(closest-side, rgba(166, 90, 38, 0.16), transparent);
+  }
+  html.dark.theme-speaker {
+    --accent-gold: #e39a62;
+    --accent-gold-hi: #f7cba4;
+    --accent-gold-soft: rgba(227, 154, 98, 0.14);
+    --glow: rgba(227, 154, 98, 0.2);
+    --showcase-from: #2a1d14;
+    --showcase-to: #0d0b0a;
+    --showcase-glow: rgba(227, 154, 98, 0.26);
+    --stage-floor: radial-gradient(closest-side, rgba(227, 154, 98, 0.14), transparent);
+  }
+
+  html.theme-ebike {
+    --accent-gold: #4f6b0c;
+    --accent-gold-hi: #354a07;
+    --accent-gold-soft: rgba(94, 127, 18, 0.12);
+    --accent-on-dark: #c4ec5c;
+    --glow: rgba(94, 127, 18, 0.18);
+    --showcase-from: #e6efd2;
+    --showcase-to: #d0dcae;
+    --stage-floor: radial-gradient(closest-side, rgba(94, 127, 18, 0.16), transparent);
+  }
+  html.dark.theme-ebike {
+    --accent-gold: #c4ec5c;
+    --accent-gold-hi: #e6fbaa;
+    --accent-gold-soft: rgba(196, 236, 92, 0.12);
+    --glow: rgba(196, 236, 92, 0.16);
+    --showcase-from: #1b2112;
+    --showcase-to: #0b0c0a;
+    --showcase-glow: rgba(196, 236, 92, 0.2);
+    --stage-floor: radial-gradient(closest-side, rgba(196, 236, 92, 0.12), transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyboard focus — visible ring on every interactive element.         */
+/* Unlayered so it wins over utilities; mouse clicks stay ring-free.  */
+/* Text fields style their own focus state (see Footer / ContactPage). */
+/* ------------------------------------------------------------------ */
+:where(a, button, summary, [role="button"], [role="radio"], [tabindex]:not([tabindex="-1"])):focus-visible,
+:where(select, input[type="radio"], input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
