@@ -2,6 +2,8 @@
 
 A modern, responsive React + Tailwind CSS v4 product landing page template built for flagship consumer hardware and audio products.
 
+**Live demo:** https://aurele-three.vercel.app/
+
 ## Features
 - **Dark & Light Mode**: Persistent theme toggle with custom CSS design tokens (`src/index.css`).
 - **Real-Time 3D Products**: Every demo has a coded 3D model (three.js + React Three Fiber) with drag-to-rotate, auto-spin, studio lighting and live finish colors. Lazy-loaded, paused off-screen, and falls back to the product photo without WebGL.
