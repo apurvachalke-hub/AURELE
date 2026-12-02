@@ -32,7 +32,7 @@ export default function FeaturesBento({ demo = DEMOS.headphones }) {
               transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className={feat.span}
             >
-              <TiltCard className="h-full min-h-[260px] p-8 rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 backdrop-blur-sm flex flex-col justify-between overflow-hidden hover:border-[var(--accent-gold)]/50 transition-colors">
+              <TiltCard className="h-full min-h-[260px] p-6 sm:p-8 rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 backdrop-blur-sm flex flex-col justify-between overflow-hidden hover:border-[var(--accent-gold)]/50 transition-colors">
                 <span
                   aria-hidden="true"
                   className="absolute -right-2 -bottom-6 font-display text-[7rem] font-bold leading-none text-outline opacity-60 select-none pointer-events-none"
@@ -41,7 +41,7 @@ export default function FeaturesBento({ demo = DEMOS.headphones }) {
                 </span>
 
                 <div className="relative flex flex-wrap items-start justify-between gap-3">
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)] px-3 py-1 rounded-full border border-[var(--border-subtle)] whitespace-nowrap">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)] px-3 py-1 rounded-full border border-[var(--border-subtle)] sm:whitespace-nowrap">
                     {feat.eyebrow}
                   </span>
                   <span className="font-display text-4xl sm:text-5xl font-semibold text-gradient-gold whitespace-nowrap">

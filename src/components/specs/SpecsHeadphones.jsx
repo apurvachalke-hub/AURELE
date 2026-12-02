@@ -101,7 +101,7 @@ export default function SpecsHeadphones({ demo }) {
           </div>
 
           {/* Stage footer: finish + actions */}
-          <div className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/70 backdrop-blur-sm px-5 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/70 backdrop-blur-sm px-4 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <FinishPicker finishes={demo.finishes} value={finish} onChange={setFinish} delay={0.4} />
             <div className="flex flex-wrap items-center gap-3">
               <View3DLink demo={demo} />

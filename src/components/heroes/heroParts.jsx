@@ -109,9 +109,9 @@ export function FinishPicker({ finishes, value, onChange, delay = 1, tone = 'def
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay, ease: heroEase }}
-      className={`relative z-10 flex items-center gap-4 pl-2 pr-5 py-2 rounded-full ${t.shell}`}
+      className={`relative z-10 flex items-center max-w-full gap-2 min-[360px]:gap-3 sm:gap-4 pl-1.5 sm:pl-2 pr-3 min-[360px]:pr-4 sm:pr-5 py-1.5 sm:py-2 rounded-full ${t.shell}`}
     >
-      <div role="radiogroup" aria-label="Finish" onKeyDown={handleKeyDown} className="flex items-center gap-1.5">
+      <div role="radiogroup" aria-label="Finish" onKeyDown={handleKeyDown} className="flex items-center gap-1 min-[360px]:gap-1.5">
         {finishes.map((item) => {
           const active = item.id === value.id;
           return (
@@ -123,10 +123,10 @@ export function FinishPicker({ finishes, value, onChange, delay = 1, tone = 'def
               tabIndex={active ? 0 : -1}
               aria-label={item.name}
               onClick={() => onChange(item)}
-              className={`w-9 h-9 rounded-full grid place-items-center cursor-pointer transition-colors ${active ? t.active : t.idle}`}
+              className={`w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full grid place-items-center cursor-pointer transition-colors ${active ? t.active : t.idle}`}
             >
               <span
-                className="w-6 h-6 rounded-full border border-white/25"
+                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-white/25"
                 style={{ background: `radial-gradient(circle at 30% 30%, #ffffff70, transparent 50%), ${item.swatch}` }}
               />
             </button>
@@ -141,7 +141,7 @@ export function FinishPicker({ finishes, value, onChange, delay = 1, tone = 'def
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.2 }}
-          className="text-sm font-medium whitespace-nowrap"
+          className="min-w-0 truncate text-xs sm:text-sm font-medium whitespace-nowrap"
         >
           {value.name}
         </motion.p>

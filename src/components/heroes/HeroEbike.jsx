@@ -113,7 +113,7 @@ function HeroRoad({ demo }) {
         </StageIn>
 
         <FadeUp delay={0.8} className="glass rounded-3xl p-4 lg:pl-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8">
-          <dl className="flex gap-8">
+          <dl className="flex flex-wrap gap-x-8 gap-y-4">
             {stats.map((s) => (
               <div key={s.title}>
                 <dt className="text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">{s.eyebrow}</dt>

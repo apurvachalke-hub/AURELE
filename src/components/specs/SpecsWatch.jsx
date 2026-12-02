@@ -63,7 +63,7 @@ export default function SpecsWatch({ demo }) {
                 </div>
                 <p className="font-display text-3xl font-semibold">${finish.price.toLocaleString()}</p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:items-center lg:items-stretch xl:items-center">
                 <FinishPicker finishes={demo.finishes} value={finish} onChange={setFinish} delay={0.3} tone={dark ? 'onDark' : 'onColor'} />
                 <button
                   type="button"

@@ -46,6 +46,12 @@
     --stage-floor: radial-gradient(closest-side, rgba(226, 184, 87, 0.14), transparent);
   }
 
+  /* Grid items may shrink below their content width, so long words and
+     controls wrap instead of pushing a column past small screens (320px). */
+  .grid > * {
+    min-width: 0;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;

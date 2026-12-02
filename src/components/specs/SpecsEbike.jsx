@@ -19,7 +19,7 @@ function DimensionLine({ label, className = '' }) {
     <div aria-hidden="true" className={`flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[var(--text-secondary)] ${className}`}>
       <span className="w-px h-3 bg-[var(--accent-gold)]" />
       <span className="flex-1 h-px bg-[var(--accent-gold)]/60" />
-      <span className="whitespace-nowrap">{label}</span>
+      <span className="text-center sm:whitespace-nowrap">{label}</span>
       <span className="flex-1 h-px bg-[var(--accent-gold)]/60" />
       <span className="w-px h-3 bg-[var(--accent-gold)]" />
     </div>
@@ -73,14 +73,14 @@ export default function SpecsEbike({ demo }) {
           </p>
 
           <div className="relative px-4 sm:px-10 pt-10">
-            {range && <DimensionLine label={`Range · ${range.value}`} className="max-w-3xl mx-auto" />}
+            {range && <DimensionLine label={`Range · ${splitValue(range.value)[0]}`} className="max-w-3xl mx-auto" />}
           </div>
           <FinishImage demo={demo} finish={finish} className="relative h-[260px] sm:h-[400px] lg:h-[480px]" pad="px-4 sm:px-16 py-4" />
           <div className="relative px-4 sm:px-10 pb-8">
-            {weight && <DimensionLine label={`Weight · ${weight.value}`} className="max-w-xl mx-auto" />}
+            {weight && <DimensionLine label={`Weight · ${splitValue(weight.value)[0]}`} className="max-w-xl mx-auto" />}
           </div>
 
-          <div className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 backdrop-blur-md px-5 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 backdrop-blur-md px-4 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <FinishPicker finishes={demo.finishes} value={finish} onChange={setFinish} delay={0.4} />
             <div className="flex flex-wrap items-center gap-3">
               <View3DLink demo={demo} />
